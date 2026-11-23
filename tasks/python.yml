@@ -38,7 +38,20 @@
   ansible.builtin.file:
     path: /home/{{ env_common_username }}/.pyenv
     state: absent
+
+- name: "Refresh apt cache"
+  become: true
+  apt:
+    update_cache: true
+- name: "Install pipx"
+  become: true
+  apt:
+    name: "{{ packages }}"
+  vars:
+    packages:
+      - pipx
 - name: "Install uv"
   community.general.pipx:
+    executable: pipx
     name: uv
     state: present
