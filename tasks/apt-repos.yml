@@ -26,3 +26,13 @@
     components: [stable]
     architectures: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
   when: env_common_install_docker == true
+- name: "Ensure HTTPie APT repo is present"
+  become: true
+  ansible.builtin.deb822_repository:
+    name: httpie
+    types: [deb]
+    uris: "https://packages.httpie.io/deb"
+    signed_by: "https://packages.httpie.io/deb/KEY.gpg"
+    suites: ["./"]
+    architectures: amd64
+  when: ansible_facts['architecture'] == 'x86_64'

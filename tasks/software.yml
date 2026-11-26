@@ -18,6 +18,12 @@
       - net-tools
       - ssh
       - wget
+- name: "Install HTTPie"
+  become: true
+  apt:
+    name: httpie
+    update_cache: true
+  when: ansible_facts['architecture'] == 'x86_64'
 - name: "Install Docker packages"
   become: true
   apt:
@@ -31,8 +37,3 @@
       - docker-ce-cli
       - docker-compose-plugin
   when: env_common_install_docker == true
-# - name: "Install common packages (Ubuntu)"
-#   become: true
-#   apt:
-#     name: ...
-#   when: ansible_facts['distribution'] == "Ubuntu"
